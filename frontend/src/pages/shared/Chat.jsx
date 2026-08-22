@@ -251,7 +251,7 @@ export default function Chat() {
                         try {
                           const fd=new FormData(); fd.append('file',file); fd.append('receiverId',active.id)
                           const token=localStorage.getItem('arvika_token')
-                          const base=import.meta.env.VITE_API_URL||'http://localhost:5000/api'
+                          const base=import.meta.env.VITE_API_URL||'https://arvika-tech-4ttr.onrender.com/api'
                           await fetch(base+'/chat/file',{method:'POST',headers:{Authorization:'Bearer '+token},body:fd})
                           fetchMsgs()
                         } catch {}

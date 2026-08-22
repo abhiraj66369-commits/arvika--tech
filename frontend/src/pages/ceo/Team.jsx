@@ -96,7 +96,7 @@ export default function CEOTeam() {
                   <div key={m.id} className="card" style={{ padding:24, borderTop:`3px solid ${roleColor[m.role]||'#64748b'}` }}>
                     <div style={{ display:'flex', alignItems:'flex-start', gap:14, marginBottom:16 }}>
                       {m.employeeImage ? (
-                        <img src={`http://localhost:5000/uploads/${m.employeeImage}`} alt={m.name} style={{ width:52, height:52, borderRadius:'50%', objectFit:'cover', border:`2px solid ${roleColor[m.role]||'#64748b'}40`, flexShrink:0 }} onError={e=>{e.target.style.display='none'; e.target.parentNode.innerHTML=`<div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,${roleColor[m.role]||'#64748b'},#334155);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.2rem;flex-shrink:0">${m.name?.charAt(0)}</div>`}} />
+                        <img src={`https://arvika-tech-4ttr.onrender.com/uploads/${m.employeeImage}`} alt={m.name} style={{ width:52, height:52, borderRadius:'50%', objectFit:'cover', border:`2px solid ${roleColor[m.role]||'#64748b'}40`, flexShrink:0 }} onError={e=>{e.target.style.display='none'; e.target.parentNode.innerHTML=`<div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,${roleColor[m.role]||'#64748b'},#334155);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.2rem;flex-shrink:0">${m.name?.charAt(0)}</div>`}} />
                       ) : (
                         <div style={{ width:52, height:52, borderRadius:'50%', background:`linear-gradient(135deg,${roleColor[m.role]||'#64748b'},#334155)`, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:900, fontSize:'1.2rem', flexShrink:0 }}>{m.name?.charAt(0)}</div>
                       )}
@@ -117,7 +117,7 @@ export default function CEOTeam() {
                       {m.nextSalaryDate && <span style={{ color:'#15803d', fontSize:'0.75rem', fontWeight:600 }}>📅 Next salary: {new Date(m.nextSalaryDate).toLocaleDateString('en-IN')}</span>}
                     </div>
                     {m.identityProof && (
-                      <a href={`http://localhost:5000/uploads/${m.identityProof}`} target="_blank" rel="noreferrer" style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:'0.72rem', color:'var(--primary)', textDecoration:'none', marginBottom:12, padding:'4px 10px', background:'rgba(29,78,216,0.08)', borderRadius:6, border:'1px solid rgba(29,78,216,0.15)' }}>📄 View Identity Proof</a>
+                      <a href={`https://arvika-tech-4ttr.onrender.com/uploads/${m.identityProof}`} target="_blank" rel="noreferrer" style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:'0.72rem', color:'var(--primary)', textDecoration:'none', marginBottom:12, padding:'4px 10px', background:'rgba(29,78,216,0.08)', borderRadius:6, border:'1px solid rgba(29,78,216,0.15)' }}>📄 View Identity Proof</a>
                     )}
                     <div style={{ display:'flex', gap:8 }}>
                       <button className="btn btn-sm" style={{ flex:1, background:'var(--bg2)', border:'1px solid var(--border)', color:'var(--text2)' }} onClick={()=>{ setEditing(m); setForm({...m, password:'', salary:m.salary||''}); setModal(true) }}>✏️ Edit</button>
@@ -137,7 +137,7 @@ export default function CEOTeam() {
                     <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:16, flexWrap:'wrap' }}>
                       <div style={{ display:'flex', gap:14, alignItems:'center' }}>
                         {m.employeeImage ? (
-                          <img src={`http://localhost:5000/uploads/${m.employeeImage}`} alt={m.name} style={{ width:56, height:56, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(245,158,11,0.4)', flexShrink:0 }} onError={e=>{e.target.style.display='none';e.target.parentNode.innerHTML=`<div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#334155);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.3rem;flex-shrink:0">${m.name?.charAt(0)}</div>`}} />
+                          <img src={`https://arvika-tech-4ttr.onrender.com/uploads/${m.employeeImage}`} alt={m.name} style={{ width:56, height:56, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(245,158,11,0.4)', flexShrink:0 }} onError={e=>{e.target.style.display='none';e.target.parentNode.innerHTML=`<div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#334155);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.3rem;flex-shrink:0">${m.name?.charAt(0)}</div>`}} />
                         ) : (
                           <div style={{ width:56, height:56, borderRadius:'50%', background:'linear-gradient(135deg,#f59e0b,#334155)', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:900, fontSize:'1.3rem', flexShrink:0 }}>{m.name?.charAt(0)}</div>
                         )}
@@ -156,7 +156,7 @@ export default function CEOTeam() {
                         </div>
                       </div>
                       <div style={{ display:'flex', gap:8, flexShrink:0 }}>
-                        {m.identityProof && <a href={`http://localhost:5000/uploads/${m.identityProof}`} target="_blank" rel="noreferrer" className="btn btn-sm" style={{ background:'var(--bg2)', border:'1px solid var(--border)', color:'var(--text2)', textDecoration:'none' }}>📄 ID Proof</a>}
+                        {m.identityProof && <a href={`https://arvika-tech-4ttr.onrender.com/uploads/${m.identityProof}`} target="_blank" rel="noreferrer" className="btn btn-sm" style={{ background:'var(--bg2)', border:'1px solid var(--border)', color:'var(--text2)', textDecoration:'none' }}>📄 ID Proof</a>}
                         <button className="btn btn-sm btn-success" onClick={()=>{ setApproveModal(m); setApproveSalary(m.salary||'') }}>✅ Approve</button>
                         <button className="btn btn-sm btn-danger" onClick={()=>approve(m.id, false)}>❌ Reject</button>
                       </div>

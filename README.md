@@ -144,7 +144,7 @@ You need **TWO** Command Prompt windows open at the same time:
 cd C:\Projects\arvika\backend
 npm run dev
 ```
-You should see: `🚀 ARVIKA Tech v3 API: http://localhost:5000/api`
+You should see: `🚀 ARVIKA Tech v3 API: https://arvika-tech-4ttr.onrender.com/api`
 
 **Window 2 — Frontend:**
 ```cmd
