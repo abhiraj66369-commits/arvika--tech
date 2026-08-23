@@ -4,12 +4,16 @@ const { v4: uuidv4 } = require('uuid');
 const { query, getOne, getMany } = require('../db');
 const { auth, isCEO } = require('../middleware/auth');
 const { uploadEmailAttach } = require('../config/cloudinary');
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+// const nodemailer = require('nodemailer');
+
+// const transporter = nodemailer.createTransport({
+//   service: 'gmail',
+//   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+// });
 
 function emailTemplate(body, senderName = 'Kumar Abhinash') {
   return `
@@ -41,15 +45,36 @@ router.post('/send', auth, isCEO, uploadEmailAttach.array('attachments', 10), as
     }));
 
     // Send via nodemailer
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-      await transporter.sendMail({
-        from: `"ARVIKA Tech — ${req.user.name}" <${process.env.EMAIL_USER}>`,
-        to: toEmail,
-        subject,
-        html: emailTemplate(body, req.user.name),
-        attachments: attachments.map(a => ({ filename: a.name, path: a.path }))
-      });
-    }
+    // if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    //   await transporter.sendMail({
+    //     from: `"ARVIKA Tech — ${req.user.name}" <${process.env.EMAIL_USER}>`,
+    //     to: toEmail,
+    //     subject,
+    //     html: emailTemplate(body, req.user.name),
+    //     attachments: attachments.map(a => ({ filename: a.name, path: a.path }))
+    //   });
+    // }
+
+    // Send via Resend
+    // Send via Resend
+if (!process.env.RESEND_API_KEY) {
+  throw new Error('RESEND_API_KEY is not configured');
+}
+
+const { data: resendData, error: resendError } = await resend.emails.send({
+  from: `ARVIKA Tech <${process.env.EMAIL_FROM}>`,
+  to: [toEmail],
+  subject,
+  html: emailTemplate(body, req.user.name),
+  attachments: attachments.map(a => ({
+    filename: a.name,
+    path: a.path
+  }))
+});
+
+if (resendError) {
+  throw new Error(resendError.message || 'Resend email failed');
+}
 
     // Store in DB
     const stored = attachments.map(a => ({ url:a.url, name:a.name, type:a.type }));
