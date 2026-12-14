@@ -223,22 +223,9 @@ async function setup() {
     console.log('✅ project_messages table');
 
     // ── EMAILS ──
-    await query(`
-      CREATE TABLE IF NOT EXISTS emails (
-        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-        sender_id UUID REFERENCES users(id) ON DELETE SET NULL,
-        sender_name VARCHAR(200),
-        to_email VARCHAR(200) NOT NULL,
-        to_name VARCHAR(200),
-        to_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
-        subject VARCHAR(500) NOT NULL,
-        body TEXT NOT NULL,
-        attachments JSONB DEFAULT '[]',
-        status VARCHAR(20) DEFAULT 'sent',
-        created_at TIMESTAMPTZ DEFAULT NOW()
-      )
-    `);
-    console.log('✅ emails table');
+    const { ensureEmailSchemaAndBackfill } = require('./emailMigrations');
+    await ensureEmailSchemaAndBackfill();
+    console.log('✅ emails & email_events tables + migrations');
 
     // ── ALTER columns that might not exist ──
     const alters = [

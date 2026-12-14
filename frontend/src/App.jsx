@@ -66,6 +66,7 @@ export default function App() {
       <Route path="/ceo/chat" element={<Protected roles={['CEO']}><Chat /></Protected>} />
       <Route path="/ceo/estimator" element={<Protected roles={['CEO']}><CEOEstimator /></Protected>} />
       <Route path="/ceo/email" element={<Protected roles={['CEO']}><CEOEmail /></Protected>} />
+      <Route path="/ceo/email/:id" element={<Protected roles={['CEO']}><CEOEmail /></Protected>} />
 
       <Route path="/team" element={<Protected roles={['TEAM','HR']}><TeamDashboard /></Protected>} />
       <Route path="/team/projects" element={<Protected roles={['TEAM','HR']}><TeamProjects /></Protected>} />
